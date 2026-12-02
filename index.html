@@ -647,6 +647,11 @@ function mImg(k){try{const c=C[k];return c&&c.img&&IMGS[c.img]||""}catch(e){retu
 function towerGift(){const d=new Date,ds=d.getMonth()+1+"月"+d.getDate()+"日";let n=0;["twmg","twkn"].forEach(k=>{if(!DEX[k]){DEX[k]={n:1,f:ds,gift:1};n++}});store.set("dex",DEX);store.set("towerGift",true);if(n){try{SFX.unlock()}catch(e){}try{showToast2("twmg")}catch(e){}setTimeout(()=>{try{showToast2("twkn")}catch(e){}},1600);try{renderHome()}catch(e){}}}
 const TOWER_URL="https://machinelearningexpertqihang.github.io/zhua-nai-wa-/tower/";
 const MAILS=[
+{id:"gates1202",ord:13,env:"kraft",to:"一直在抓奶蛙的你",t:"奶蛙工作室的第四部作品《数字门 · 奶蛙军团》已发布",stamp:"twkn",date:"二〇二六年十二月",
+ gifts:()=>[{n:"扭蛋券",x:"× 3",got:store.get("mailGates",false)}],
+ claim(){if(!store.get("mailGates",false)){store.set("mailGates",true);store.set("ticket",store.get("ticket",0)+3)}},
+ ps:"在 B站 搜「数字门 奶蛙军团」就能玩到。锅里的奶蛙们，这次排成队伍出发了。",
+ body:()=>'<p>你好呀，又给你写信了。</p><p>奶蛙工作室的第四部作品<b>《数字门 · 奶蛙军团》</b>已经发布啦！</p><p>你是不是也被那种「穿过数字门、队伍越滚越大」的广告骗过？点进去发现根本不是那么回事。这次我们自己把它做出来了——真的能玩的那种。</p><p>选门、带着奶蛙军团一路壮大、撞飞小怪和首领，一千只奶蛙还会合体成一只超大的奶蛙。</p><p>纯粹的 28 个关卡，每关的地形和天气都不一样；通过第二关后开放无尽模式，可以冲排行榜。</p><p>—— 奶蛙工作室 · 龙井茉莉 &amp; 乔乔</p>'},
 {id:"pai1124",ord:12,env:"kraft",to:"一直在抓奶蛙的你",t:"奶蛙工作室的第三部作品《奶蛙牌》已发布",stamp:"twmg",date:"二〇二六年十一月",
  gifts:()=>[{n:"扭蛋券",x:"× 3",got:store.get("mailPai",false)}],
  claim(){if(!store.get("mailPai",false)){store.set("mailPai",true);store.set("ticket",store.get("ticket",0)+3)}},
