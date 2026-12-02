@@ -21,16 +21,17 @@ IAP=os.path.join(HERE,"iap")
 if os.path.exists(os.path.join(IAP,G+".js")):
     shutil.copy(os.path.join(IAP,"iap233.js"),os.path.join(OUT,"iap233.js"))
     shutil.copy(os.path.join(IAP,G+".js"),os.path.join(OUT,"iap_cfg.js"))
-    tags='<script type="module" src="https://wstatic-01-ali.233leyuan.com/common/h5API/mta-h5-api.js"></script><script src="iap_cfg.js"></script><script src="iap233.js"></script>'
+    shutil.copy(os.path.join(IAP,"iaa233.js"),os.path.join(OUT,"iaa233.js"))
+    tags='<script type="module" src="https://wstatic-01-ali.233leyuan.com/common/h5API/mta-h5-api.js"></script><script src="https://cdn.233xyx.com/h5ad/metah5ad_v1.min.js"></script><script src="iap_cfg.js"></script><script src="iap233.js"></script><script src="iaa233.js"></script>'
     if os.path.exists(os.path.join(IAP,G+"_hook.js")):
         shutil.copy(os.path.join(IAP,G+"_hook.js"),os.path.join(OUT,"iap_hook.js"));tags+='<script src="iap_hook.js"></script>'
     h=open(idx,encoding="utf8").read();assert h.count("</body>")==1;h=h.replace("</body>",tags+"\n</body>");open(idx,"w",encoding="utf8").write(h)
     if G=="zhua":
         gj=[f for f in os.listdir(OUT) if re.match(r"game\.[0-9a-f]+\.js$",f)];assert len(gj)==1;gp=os.path.join(OUT,gj[0]);g=open(gp,encoding="utf8").read()
         P=[("function startLevel2(n,opts){","function startLevel2(n,opts){if(!(opts&&(opts.cont||opts.__iap))&&window.IAP233){const o2=Object.assign({},opts||{},{__iap:1});if(!IAP233.pass(()=>startLevel2(n,o2),()=>{try{toHome()}catch(e){}}))return;opts=o2}"),
-           ('"</h2><p>每关有一次免费复活机会。"','"</h2><p>"+(window.IAP233&&!IAP233.owned()?"解锁完整版后，每关有一次复活机会。":"每关有一次免费复活机会。")'),
-           ('id="mRevive">免费复活</button>','id="mRevive">\'+(window.IAP233&&!IAP233.owned()?"解锁完整版并复活":"免费复活")+\'</button>'),
-           ('$("mRevive").onclick=()=>{closeModal();doRevive(kind)}','$("mRevive").onclick=()=>{closeModal();if(window.IAP233&&!IAP233.owned()){IAP233.wall("revive",()=>doRevive(kind),()=>{paused=false;A.paused=false;realLose(t,p)});return}doRevive(kind)}')]
+           ('"</h2><p>每关有一次免费复活机会。"','"</h2><p>每关有一次复活机会：看完一段激励视频就能复活。"'),
+           ('id="mRevive">免费复活</button>','id="mRevive">观看激励视频复活</button>'),
+           ('$("mRevive").onclick=()=>{closeModal();doRevive(kind)}','if(window.IAA233)IAA233.bindBtn($("mRevive"),()=>{closeModal();doRevive(kind)});else $("mRevive").onclick=()=>{closeModal();doRevive(kind)}')]
         for a,b in P:
             assert g.count(a)==1,("zhua patch",a);g=g.replace(a,b)
         open(gp,"w",encoding="utf8").write(g)

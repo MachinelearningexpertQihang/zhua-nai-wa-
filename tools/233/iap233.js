@@ -43,7 +43,7 @@ function wall(kind,ok,cancel){if(document.querySelector(".i233.w"))return;addCss
  const head=kind==="revive"?"复活需要完整版":"试玩结束啦";
  const intro=kind==="revive"?`解锁《${C.game}》完整版后，复活随便用。`:`感谢试玩《${C.game}》！${C.freeTxt||""}`;
  d.innerHTML=`<div class="ib" role="dialog" aria-modal="true"><div class="iq">奶蛙工作室</div><h3>${head}</h3>
-  <p class="id">${intro}<br>解锁<b>完整版</b>：永久畅玩，所有关卡和模式随便玩${kind==="revive"||C.revive?"，复活不限次":""}。</p>
+  <p class="id">${intro}<br>解锁<b>完整版</b>：永久畅玩，所有关卡和模式随便玩。</p>
   <div class="ip"><b>${C.price}</b><span>派对币 · 一次买断</span></div>
   <button class="ig" type="button">解锁完整版</button><button class="in" type="button">以后再说</button><p class="is" aria-live="polite"></p></div>`;
  host.appendChild(d);const go=d.querySelector(".ig"),no=d.querySelector(".in"),st=d.querySelector(".is");
@@ -65,5 +65,5 @@ function wall(kind,ok,cancel){if(document.querySelector(".i233.w"))return;addCss
    default:say("没有收到支付结果，请稍后再试");}};
 }
 function pass(ok,cancel){if(owned())return true;const n=plays();if(n<C.free){ls.set(KP,String(n+1));return true}wall("start",ok,cancel);return false}
-window.IAP233={pass,wall,owned,plays:()=>plays(),left:()=>Math.max(0,C.free-plays())};
+window.IAP233={_css:addCss,_toast:toast,pass,wall,owned,plays:()=>plays(),left:()=>Math.max(0,C.free-plays())};
 })();
