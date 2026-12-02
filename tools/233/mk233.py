@@ -36,6 +36,9 @@ if os.path.exists(os.path.join(IAP,G+".js")):
             assert g.count(a)==1,("zhua patch",a);g=g.replace(a,b)
         open(gp,"w",encoding="utf8").write(g)
     print(G,"IAP on")
+import debili
+_left=debili.run(G,OUT)
+print(G,"debili: generic scrub in",_left)
 left=[x for x in ("toy-sdk.js\"","follow.js","bili.js") if x in h]
 js=sorted([f for f in os.listdir(OUT) if f.endswith(".js")],key=lambda f:(not f.startswith("game"),f))
 ver=sys.argv[3] if len(sys.argv)>3 else (re.search(r'VER\s*=\s*"([^"]+)"',"".join(open(os.path.join(OUT,f),encoding="utf8",errors="ignore").read() for f in js))or[None,"x"])[1]
